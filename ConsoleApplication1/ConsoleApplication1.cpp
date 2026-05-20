@@ -1,78 +1,179 @@
 #include <iostream>
+#include <string>
+
 #include "Bitacora.h"
 #include "AnalisisAves.h"
 #include "NodoAve.h"
 
+using namespace std;
+
 int main() {
-    // Nota: Asegúrate de crear la carpeta llamada 'datos' en el directorio de ejecución
-    std::string rutaArchivo = "datos/anillamientos.txt";
+    // Archivo donde se almacenan los registros
+    string rutaArchivo = "datos/anillamientos.txt";
+
+    // Objetos principales del sistema
     EIF201::Bitacora bitacora(rutaArchivo);
     EIF201::AnalisisAves analizador;
     EIF201::NodoAve* cabezaLista = nullptr;
 
-    std::cout << "--- 1. Registro de aves (Persistencia de archivos) ---\n";
-    // Insertamos registros válidos
-    bitacora.registrarAve("A-101", "Garza Tigre", 450.5, 'M', "20-05-2026");
-    bitacora.registrarAve("A-102", "Colibri", 12.3, 'H', "20-05-2026");
-    bitacora.registrarAve("A-103", "Garza Tigre", 510.2, 'H', "21-05-2026");
-    bitacora.registrarAve("A-104", "Tucan", 320.0, 'X', "21-05-2026");
+    int opcion;
 
-    std::cout << "Aves registradas exitosamente en: " << rutaArchivo << "\n\n";
+    do {
+        cout << "\n+-----------------------------------+\n";
+        cout << "      SISTEMA DE ANALISIS DE AVES\n";
+        cout << "+-----------------------------------+\n";
+        cout << "1. Registrar nueva ave\n";
+        cout << "2. Cargar registros validos\n";
+        cout << "3. Cantidad total de aves\n";
+        cout << "4. Peso acumulado total\n";
+        cout << "5. Contar aves por especie\n";
+        cout << "6. Verificar si existe una especie\n";
+        cout << "7. Mostrar ave mas pesada\n";
+        cout << "8. Imprimir cronologicamente\n";
+        cout << "9. Imprimir en orden inverso\n";
+        cout << "10. Liberar memoria\n";
+        cout << "0. Salir\n";
+        cout << "Seleccione una opcion: ";
+        cin >> opcion;
+        cin.ignore();
 
-    std::cout << "--- 2. Carga defensiva con validacion ---\n";
-    // Carga los datos analizando cadenas y discriminando registros corruptos
-    int cargadas = bitacora.cargarValidas(cabezaLista);
+        switch (opcion) {
 
-    std::cout << "Registros Validos Cargados: " << bitacora.getValidas() << "\n";
-    std::cout << "Registros Descartados/Corruptos: " << bitacora.getDescartadas() << "\n";
-    std::cout << "Total nodos agregados a memoria: " << cargadas << "\n\n";
+        case 1: {
+            string anillo;
+            string especie;
+            string fecha;
+            double peso;
+            char sexo;
 
-    std::cout << "--- 3. Analisis recursivo del historial (Modulo B) ---\n";
+            cout << "\nCodigo del anillo: ";
+            getline(cin, anillo);
 
-    // Operación 1: Contar recursivo
-    std::cout << "Cantidad total de aves (recursivo): " << analizador.contar(cabezaLista) << "\n";
+            cout << "Especie: ";
+            getline(cin, especie);
 
-    // Operación 2: Suma de pesos
-    std::cout << "Peso acumulado total: " << analizador.sumaPesos(cabezaLista) << " gramos\n";
+            cout << "Peso (gramos): ";
+            cin >> peso;
+            cin.ignore();
 
-    // Operación 3: Contar Especie
-    std::string especieBuscar = "Garza Tigre";
-    std::cout << "Aves de la especie '" << especieBuscar << "': "
-        << analizador.contarEspecie(cabezaLista, especieBuscar) << "\n";
+            cout << "Sexo (M = Macho, H = Hembra): ";
+            cin >> sexo;
+            cin.ignore();
 
-    // Operación 4: Existe Especie (Cortocircuito)
-    std::cout << "Existe la especie 'Tucan': "
-        << (analizador.existeEspecie(cabezaLista, "Tucan") ? "SI" : "NO") << "\n";
-    std::cout << "Existe la especie 'Aguila': "
-        << (analizador.existeEspecie(cabezaLista, "Aguila") ? "SI" : "NO") << "\n";
+            cout << "Fecha (dd-mm-aaaa): ";
+            getline(cin, fecha);
 
-    // Operación 5: Ave más pesada
-    EIF201::NodoAve* masPesada = analizador.aveMasPesada(cabezaLista);
-    if (masPesada != nullptr) {
-        std::cout << "Ave mas pesada detectada: " << masPesada->especie
-            << " con un peso de " << masPesada->peso << "g (Anillo: " << masPesada->anillo << ")\n\n";
-    }
-    else {
-        std::cout << "No hay aves registradas para calcular el peso maximo.\n\n";
-    }
+            // Guardar en el archivo
+            bitacora.registrarAve(anillo, especie, peso, sexo, fecha);
 
-    // Operación 6: Impresión Cronológica (Orden de Lectura)
-    std::cout << "--- Impresion cronologico ---\n";
-    analizador.imprimirCronologico(cabezaLista);
-    std::cout << "\n";
+            // Liberar la lista actual
+            EIF201::Bitacora::liberarLista(cabezaLista);
 
-    // Operación 7: Impresión Inversa (Despliegue de Pila)
-    std::cout << "--- Impresion inversa ---\n";
-    analizador.imprimirInverso(cabezaLista);
-    std::cout << "\n";
+            // Volver a cargar desde el archivo
+            bitacora.cargarValidas(cabezaLista);
 
-    std::cout << " Liberacion de memoria de la lista \n";
-    // Llamada obligatoria por el cliente usando el método estático
+            cout << "\nAve registrada exitosamente y cargada en memoria.\n";
+            break;
+        }
+
+        case 2: {
+            // Si ya había una lista cargada, se libera primero
+            EIF201::Bitacora::liberarLista(cabezaLista);
+
+            int cargadas = bitacora.cargarValidas(cabezaLista);
+
+            cout << "\nRegistros validos cargados: "
+                << bitacora.getValidas() << endl;
+            cout << "Registros descartados: "
+                << bitacora.getDescartadas() << endl;
+            cout << "Total de nodos agregados: "
+                << cargadas << endl;
+            break;
+        }
+
+        case 3:
+            cout << "\nCantidad total de aves: "
+                << analizador.contar(cabezaLista) << endl;
+            break;
+
+        case 4:
+            cout << "\nPeso acumulado total: "
+                << analizador.sumaPesos(cabezaLista)
+                << " gramos" << endl;
+            break;
+
+        case 5: {
+            string especieBuscar;
+
+            cout << "\nIngrese la especie a buscar: ";
+            getline(cin, especieBuscar);
+
+            cout << "Cantidad de aves de la especie '"
+                << especieBuscar
+                << "': "
+                << analizador.contarEspecie(cabezaLista, especieBuscar)
+                << endl;
+            break;
+        }
+
+        case 6: {
+            string especieBuscar;
+
+            cout << "\nIngrese la especie a verificar: ";
+            getline(cin, especieBuscar);
+
+            if (analizador.existeEspecie(cabezaLista, especieBuscar)) {
+                cout << "La especie SI existe en la lista.\n";
+            }
+            else {
+                cout << "La especie NO existe en la lista.\n";
+            }
+            break;
+        }
+
+        case 7: {
+            EIF201::NodoAve* masPesada =
+                analizador.aveMasPesada(cabezaLista);
+
+            if (masPesada != nullptr) {
+                cout << "\nAve mas pesada detectada:\n";
+                cout << "Especie: " << masPesada->especie << endl;
+                cout << "Peso: " << masPesada->peso << " gramos" << endl;
+                cout << "Anillo: " << masPesada->anillo << endl;
+            }
+            else {
+                cout << "\nNo hay aves registradas.\n";
+            }
+            break;
+        }
+
+        case 8:
+            cout << "\n--- IMPRESION CRONOLOGICA ---\n";
+            analizador.imprimirCronologico(cabezaLista);
+            break;
+
+        case 9:
+            cout << "\n--- IMPRESION INVERSA ---\n";
+            analizador.imprimirInverso(cabezaLista);
+            break;
+
+        case 10:
+            EIF201::Bitacora::liberarLista(cabezaLista);
+            cout << "\nMemoria liberada correctamente.\n";
+            break;
+
+        case 0:
+            cout << "\nSaliendo del sistema...\n";
+            break;
+
+        default:
+            cout << "\nOpcion invalida.\n";
+        }
+
+    } while (opcion != 0);
+
+    // Liberacion final de memoria antes de terminar
     EIF201::Bitacora::liberarLista(cabezaLista);
-
-    if (cabezaLista == nullptr) {
-        std::cout << "Memoria liberada correctamente. Puntero cabeza seteado en nullptr.\n";
-    }
 
     return 0;
 }
