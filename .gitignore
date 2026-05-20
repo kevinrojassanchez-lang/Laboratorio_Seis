@@ -1,0 +1,91 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# debug information files
+*.dwo
+
+# --- Basura de Visual Studio ---
+.vs/
+x64/
+Debug/
+Release/
+ipch/
+*.aps
+*.pdb
+*.exe
+*.sdf
+*.opensdf
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# --- Archivos temporales de compilacion ---
+
+obj/
+bin/
+
+# Qt
+*.pro.user
+*.pro.user.*
+*.autosave
+moc_*
+rcc_*
+ui_*
+
+# Build folders
+build-*/
+debug/
+release/
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+
+# Qt Creator / Visual Studio
+.vs/
+*.VC.db
+*.opendb
+
+# Qt cache
+*.qmlc
+*.jsc
