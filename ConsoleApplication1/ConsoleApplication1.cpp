@@ -19,6 +19,8 @@ int main() {
     int opcion;
 
     do {
+        system("cls");
+
         cout << "\n+-----------------------------------+\n";
         cout << "      SISTEMA DE ANALISIS DE AVES\n";
         cout << "+-----------------------------------+\n";
@@ -73,6 +75,7 @@ int main() {
             bitacora.cargarValidas(cabezaLista);
 
             cout << "\nAve registrada exitosamente y cargada en memoria.\n";
+            system("pause");
             break;
         }
 
@@ -88,18 +91,21 @@ int main() {
                 << bitacora.getDescartadas() << endl;
             cout << "Total de nodos agregados: "
                 << cargadas << endl;
+            system("pause");
             break;
         }
 
         case 3:
             cout << "\nCantidad total de aves: "
                 << analizador.contar(cabezaLista) << endl;
+            system("pause");
             break;
 
         case 4:
             cout << "\nPeso acumulado total: "
                 << analizador.sumaPesos(cabezaLista)
                 << " gramos" << endl;
+            system("pause");
             break;
 
         case 5: {
@@ -113,6 +119,7 @@ int main() {
                 << "': "
                 << analizador.contarEspecie(cabezaLista, especieBuscar)
                 << endl;
+            system("pause");
             break;
         }
 
@@ -128,6 +135,7 @@ int main() {
             else {
                 cout << "La especie NO existe en la lista.\n";
             }
+            system("pause");
             break;
         }
 
@@ -144,22 +152,26 @@ int main() {
             else {
                 cout << "\nNo hay aves registradas.\n";
             }
+            system("pause");
             break;
         }
 
         case 8:
             cout << "\n--- IMPRESION CRONOLOGICA ---\n";
             analizador.imprimirCronologico(cabezaLista);
+            system("pause");
             break;
 
         case 9:
             cout << "\n--- IMPRESION INVERSA ---\n";
             analizador.imprimirInverso(cabezaLista);
+            system("pause");
             break;
 
         case 10:
             EIF201::Bitacora::liberarLista(cabezaLista);
             cout << "\nMemoria liberada correctamente.\n";
+            system("pause");
             break;
 
         case 0:
@@ -168,6 +180,7 @@ int main() {
 
         default:
             cout << "\nOpcion invalida.\n";
+            system("pause");
         }
 
     } while (opcion != 0);
